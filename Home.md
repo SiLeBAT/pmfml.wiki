@@ -97,3 +97,5 @@ The release is published to the GitHub packages repository and is configured in 
   <url>https://maven.pkg.github.com/silebat/pmfml</url>
 </repository>
 ```
+
+Packages are available at https://github.com/orgs/SiLeBAT/packages?repo_name=pmfml.
