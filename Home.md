@@ -30,10 +30,19 @@ This is a regular Maven build running on JDK 8 and triggered for every commit in
 ## Test build
 This build runs on JDK 11 and is triggered for every commit in every branch. At the end of the build a SonarCloud report with vulnerabilities and bugs is generated and uploaded to https://sonarcloud.io/dashboard?id=SiLeBAT_pmfml. Maven dependencies are cached. This build is defined by the job *test* in the action `.github/workflows/test.yml`.
 
-**Why not reusing the regular build?**
+### Why not reusing the regular build?
 Because our KNIME stack is targeting JDK 8 and SonarCloud requires at least JDK 11 the build needs to be executed for JDK11. This is almost the same build as the regular build but could give new warnings like new features that are included in JDK11.
 
-**Tokens**
+### SonarCloud configuration
+The SonarCloud report is configured in the *pom.xml*.
+
+```xml
+<sonar.projectKey>SiLeBAT_pmfml</sonar.projectKey>
+<sonar.organization>silebat</sonar.organization>
+<sonar.host.url>https://sonarcloud.io</sonar.host.url>
+```
+
+### Tokens
 Uploading the report needs authenticating into SonarCloud.io that is possible with the environment variables *GITHUB_TOKEN* and *SONAR_TOKEN*. *GITHUB_TOKEN* is generated automatically by GitHub when pushing a commit and *SONAR_TOKEN* is taken from the configuration of https://sonarcloud.io/dashboard?id=SiLeBAT_pmfml and stored as a secret in this repository.
 
 ```YAML
